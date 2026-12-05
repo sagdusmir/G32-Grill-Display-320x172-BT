@@ -10,6 +10,7 @@
 
 This repository is a stripped down version of https://github.com/sagdusmir/G32-Grill-Display-480x320-BTpref , but offers a better experience regarding power management.
 
+<img alt="teaser" src="https://github.com/user-attachments/assets/4492fee4-0de8-4021-b291-20919e822fcf">
 
 Focus: **mobile, cloud-independent replacement** for the official Otto Wilde app / Grill Buddy — no cloud login, no Otto Wilde servers. Direct BLE connection to the grill (tested with firmware **v1.4.5**; older "v13" not compatible).
 
