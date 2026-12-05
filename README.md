@@ -47,7 +47,7 @@ Bare device during testing.<br>
 - **Automatic detection** of a near by G32 Connected
 - Real-time temperatures for up to **4 grill zones** + **4 external probes**
 - **Gas level** monitoring (if GasBuddy is installed)
-- **Gas consumption and time left** go to Home Assistant only (g/h and hours). They are not shown on the display.
+- **Gas consumption and time left** go to Home Assistant only (g/h and hours). They are not shown on the display. The estimate is 7 readings at least 30 s apart (about 3 minutes). Time left starts at 50 g/h.
 - **Alarms** — visual indicator + optional buzzer for temperature limits and other alarms
 - Touchscreen configuration
   - tap gauges to configure a temperature alarm (if the feature has not been disabled)

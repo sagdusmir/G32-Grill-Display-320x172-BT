@@ -6,7 +6,7 @@ substitutions:
   # Name of the ESPHome device (modify if you like, avoid special characters)
   name: g32-display-mini
   device_description: "Monitor an OW G32 grill "
-  version: "BTmini 1.3.0"
+  version: "BTmini 1.3.1"
 
   # either pull values from secrets.yaml
   # or have it directly in this file
@@ -61,12 +61,17 @@ substitutions:
   SETTINGS_HIDE_GAS_LEVEL: "false"
   SETTINGS_MIN_GAS_VALUE: "15"
 
-  # How many gas-stock readings form the g/h estimate. The grill sends
-  # that weight every 10 s, so 4 readings span about 30 s. Minimum is 2.
-  GAS_RATE_SAMPLES: "4"
+  # How many gas-stock readings form the g/h estimate. Minimum is 2.
+  # Samples stored in that window are at least GAS_RATE_MIN_SAMPLE_GAP_S
+  # apart, so 7 readings span about 3 minutes. The grill frame is still
+  # read every 10 s, and the details page still shows every reading.
+  GAS_RATE_SAMPLES: "7"
+
+  # Minimum seconds between two samples stored in the g/h window.
+  GAS_RATE_MIN_SAMPLE_GAP_S: "30"
 
   # g/h below this leaves time left unavailable. Consumption is still published.
-  GAS_RATE_STABLE_LIMIT: "100"
+  GAS_RATE_STABLE_LIMIT: "50"
 
   # battery SOC
   SETTINGS_HIDE_SOC: "false"
@@ -4268,6 +4273,7 @@ script:
           }
           // A heavier reading is a new bottle. G32 has no calibration step
           // that would otherwise drop the previous bottle's samples.
+          const uint32_t now_ms = millis();
           if (hist_count > 0) {
             const int newest = (hist_next + kRateN - 1) % kRateN;
             if (sample_g > hist_g[newest] + 200.0) {
@@ -4278,9 +4284,10 @@ script:
               id(g32_gas_consumption).publish_state(NAN);
               id(g32_gas_time_left).publish_state(NAN);
               ESP_LOGI("gas_rate", "Consumption: reset");
+            } else if ((uint32_t) (now_ms - hist_ms[newest]) < (uint32_t) ${GAS_RATE_MIN_SAMPLE_GAP_S} * 1000u) {
+              return;
             }
           }
-          const uint32_t now_ms = millis();
           hist_g[hist_next] = sample_g;
           hist_ms[hist_next] = now_ms;
           hist_next = (hist_next + 1) % kRateN;
