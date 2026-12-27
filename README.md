@@ -82,8 +82,8 @@ See [changelog.md](changelog.md).
 | USB-C Connector                              | 1   | Amazon, eBay, AliExpress                 |       ~2€    |
 | 2 pin Wire Connectors                        | n   | Amazon, eBay, AliExpress                 |       ~2€    |
 | Diode                                        | 1   | eBay, somewhere online                   |       ~1€    |
-| Screws	                                      | 4	  | hardware store, eBay, Amazon, AliExpress |       ~1€    |
-| Buzzer	                                      | 1	  | Amazon, eBay, AliExpress                 |       ~1€    |
+| Screws                                        | 4   | hardware store, eBay, Amazon, AliExpress |       ~1€    |
+| Buzzer                                        | 1   | Amazon, eBay, AliExpress                 |       ~1€    |
 | some wires (soft silicone wire recommended)  | n   | AliExpress, Amazon, eBay                 |       ~2€    |
 | Kapton tape or electrical tape               | ?   | AliExpress, Amazon, eBay                 |       ~0€    |
 | Case                                         | 1   | a friend with a 3d printer               |    a beer    |
@@ -138,8 +138,6 @@ top of the pcb horizontally to the right (for both: charger module and USB-C bre
 - connect Pololu VIN and GND in parallel with the battery to the battery pads of the charger module
 - connect ESP32 VBUS and GND to the power input of the charger module with the Schottky diode as shown
 
-The Pololu can be *carefully* slot into place (tight fit) with the wires pointing to the inside. The charger module with the installed USB plug should fit right inside the case (same orientation as in the wiring sketch). Place the piezo buzzer
-on top and install the ESP32 Dev Board to close everything up. Use a bit of Kapton tape if exposed contacts might touch each other.
 <br><img alt="wiring sketch" src="https://github.com/user-attachments/assets/ad698375-881b-4ef2-8b54-9aed31e3ec8f" width="200">
 
 #### Assembly
@@ -149,7 +147,10 @@ on top and install the ESP32 Dev Board to close everything up. Use a bit of Kapt
 - component wiring overview for orientation<br>
   <img alt="assembly_2_wiring_overview" src="https://github.com/user-attachments/assets/f0d8183d-8fa4-4e52-bfec-3b7fd0f4cf96" height="175">
 
-- install the power switch by sliding it all the way down between the mounting posts (tight fit, and the top is intended to stick out a bit)<br>
+- insert the power button it sits flat against the side of the case
+
+
+- install the power switch by sliding it all the way down between the mounting posts (might be a tight fit)<br>
   <img alt="assembly_3_slide_pololu_down_the_case" src="https://github.com/user-attachments/assets/b486c4b0-cdd1-49fb-b5d4-5a63f61441a7" height="175">
 
 - install the charger board with the USB-C breakout borad plugged in and push it down to make room for the buzzer and the wiring<br>
