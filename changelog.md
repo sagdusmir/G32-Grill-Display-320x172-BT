@@ -1,6 +1,6 @@
 # Changelog
 * [2026-12-27] BTmini 1.3.1
-   - add gas consumption and time left to HA values (this might need some additional tweeking)
+   - add gas consumption and time left to HA values (this might need some additional tweaking)
 * [2026-10-10] BTmini 1.2.0-beta
    - rewrite code for reading the BLE data frame
    - read additional BLE characteristics beyond the 32 bytes we get from the G32
