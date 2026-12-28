@@ -123,7 +123,7 @@ See [changelog.md](changelog.md).
   A __passive__ piezo buzzer.<br>Configured pins are GPIO5 amd GPIO6. The buzzer should be rather small to fit inside tha case (e.g. ⌀13mm x 2.5mm or similar). The smaller the buzzer, the easier it is to mount the ESP32 Dev-Board in the enclosure. Even a "Universal Passive Buzzer 12085" (12mm x 8.5mm) will fit if you keep wires short.
 
 * __Case__<br>
-  There is a 3D model of a case in the `misc` folder. Using the case.m3f file is the easiest. If that does not work for you, you can give the two .stl files a try. I placed the main case with the bottom flat on the print bed. Enabled raft and manually added tree support from the bed to the underside of the power button, to the top of the usb-port cutout and in a straight vertical line in the middle of the back of the case so it does not tip over while printing. For the battery cover I placed the short straight edge on the build plate and manually added tree support to each untgerside of the clips and in a straight vertical line in the middle of the back to add some stability. I included some images in the repository that show where I painted support structures. __NOTE__: Do not try to operate the button before installing the Pololu. You will probably snap it if there is nothing to limit its way of travel.
+  There is a 3D model of the case in the `misc/case` folder (main case, battery cover, and separate power button). Using the `G32 Display MINI.3mf` file is the easiest. If that does not work for you, you can give the three `.step` files (`Part - Case.step`, `Part - Battery Cover.step`, `Part - Button.step`) a try. I placed the main case with the bottom flat on the print bed, enabled a raft, and manually added tree support to the top of the power-button and USB-port cutouts as well as in a straight vertical line in the middle of the back of the case so it does not tip over while printing. For the battery cover I placed the short straight edge on the build plate and manually added tree support to the underside of each clip and in a straight vertical line in the middle of the back to add some stability. I included some images in the repository that show where I painted support structures.
   <br><img alt="Teaser Testing Case Design Render" src="https://github.com/user-attachments/assets/e653098a-848d-4d84-96ad-7d0f5163ddc0" height="175">
 
 ### Wiring and Assembly
@@ -148,7 +148,7 @@ top of the pcb horizontally to the right (for both: charger module and USB-C bre
 - component wiring overview for orientation<br>
   <img alt="assembly_2_wiring_overview" src="https://github.com/user-attachments/assets/f0d8183d-8fa4-4e52-bfec-3b7fd0f4cf96" height="175">
 
-- insert the power button it sits flat against the side of the case
+- insert the separate power button before installing the Pololu 2808, with the long guide section pointing up so that it sits flat against the side of the case and guides the Pololu push button
 
 
 - install the power switch by sliding it all the way down between the mounting posts (might be a tight fit)<br>
