@@ -3810,7 +3810,7 @@ sensor:
       - lvgl.widget.refresh: [gas_percent_bar]
 
   - platform: template
-    name: "G32 Gasbuddy consumption"
+    name: "G32 Gasbuddy Consumption"
     id: g32_gas_consumption
     state_class: measurement
     unit_of_measurement: "g/h"
@@ -3819,7 +3819,7 @@ sensor:
     update_interval: never
 
   - platform: template
-    name: "G32 Gasbuddy time left"
+    name: "G32 Gasbuddy Time Left"
     id: g32_gas_time_left
     device_class: duration
     state_class: measurement
